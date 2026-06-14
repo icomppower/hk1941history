@@ -27,9 +27,15 @@ const map = new maplibregl.Map({
     sources: {
       sat: {
         type: 'raster',
-        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-        tileSize: 256,
-        attribution: 'Tiles © Esri — Maxar, Earthstar Geographics, and the GIS User Community'
+        tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+        tileSize: 256, maxzoom: 14,
+        attribution: 'Sentinel-2 cloudless 2016 - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)'
+      },
+      dem: {
+        type: 'raster-dem',
+        tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        tileSize: 256, encoding: 'terrarium', maxzoom: 15,
+        attribution: 'Elevation: Mapzen Terrain Tiles via AWS Open Data'
       }
     },
     layers: [{ id: 'sat', type: 'raster', source: 'sat' }]
@@ -138,9 +144,14 @@ function addPointMarkers() {
  * vanished. Holding every overlay renderable keeps its tiles loaded and
  * guarantees it draws; the camera and captions carry the per-scene focus. */
 function applyLayers() {
+  const show = new Set(SCENES[current].show || []);
   for (const id in FADE) {
     if (!map.getLayer(id)) continue;
-    for (const [prop, full] of FADE[id]) map.setPaintProperty(id, prop, full);
+    const base = id.replace(/-head$/, '');
+    const on = show.has(id) || show.has(base);
+    for (const [prop, full] of FADE[id]) {
+      map.setPaintProperty(id, prop, on ? full : 0);
+    }
   }
 }
 
@@ -246,7 +257,11 @@ function ensureOverlays() {
   overlaysReady = true;
   addOverlays();
 }
-map.on('load', ensureOverlays);
+map.on('load', () => {
+  // Cinematic 3D relief — DEM source declared in the style above.
+  map.setTerrain({ source: 'dem', exaggeration: 1.8 });
+  ensureOverlays();
+});
 
 // Grab the camera → pause auto-advance (spec Phase 4).
 map.on('dragstart', () => { playing = false; clearTimeout(timer); updatePlayBtn(); });
