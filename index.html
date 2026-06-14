@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="A cinematic, narrated, camera-flying map tour of the Battle of Hong Kong, 8–25 December 1941. 香港保衛戰互動地圖。">
+  <title>香港保衛戰 1941 · Battle of Hong Kong</title>
+
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Phase 3: the map -->
+  <div id="map"></div>
+
+  <!-- Phase 7: intro gate / title screen (also unlocks audio autoplay) -->
+  <div id="intro">
+    <div class="intro-card">
+      <div class="intro-lang">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <h1 data-zh="香港保衛戰 1941" data-en="The Battle of Hong Kong, 1941">香港保衛戰 1941</h1>
+      <p class="sub" data-zh="1941年12月8日 – 25日 · 十八天的戰事，一段飛越真實地形的影像導覽。"
+                     data-en="8–25 December 1941 — eighteen days of battle, told as a camera-flying tour over the real terrain.">
+        1941年12月8日 – 25日 · 十八天的戰事，一段飛越真實地形的影像導覽。
+      </p>
+      <button id="startBtn" class="start" data-zh="▶  開始導覽" data-en="▶  Begin the tour">▶  開始導覽</button>
+      <p class="disclaimer" data-zh="現今衛星影像；1941年海岸線因填海而有別。部隊位置為近似值，詳見資料來源。"
+                            data-en="Present-day satellite imagery; the 1941 coastline differed. Unit positions are approximate — see Sources.">
+        現今衛星影像；1941年海岸線因填海而有別。部隊位置為近似值，詳見資料來源。
+      </p>
+    </div>
+  </div>
+
+  <!-- Top HUD: title + language toggle -->
+  <header id="topbar">
+    <span class="brand" data-zh="香港保衛戰 · 1941" data-en="Battle of Hong Kong · 1941">香港保衛戰 · 1941</span>
+    <span class="spacer"></span>
+    <button id="sourcesBtn" class="ghost" data-zh="資料來源" data-en="Sources">資料來源</button>
+    <span class="langs">
+      <button class="lang-btn active" data-lang="zh">中</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </span>
+  </header>
+
+  <!-- Caption + timeline HUD -->
+  <div id="hud">
+    <div id="date"></div>
+    <p id="caption"></p>
+    <div id="controls">
+      <button id="prevBtn" class="ctl" aria-label="Previous scene">◄</button>
+      <button id="playBtn" class="ctl" aria-label="Play">►</button>
+      <button id="nextBtn" class="ctl" aria-label="Next scene">►|</button>
+      <div id="dots"></div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend">
+    <span><i class="sw blue"></i><span data-zh="守軍（英・加・印・港）" data-en="Defenders (UK/CA/IN/HK)">守軍</span></span>
+    <span><i class="sw red"></i><span data-zh="日軍" data-en="Japanese Army">日軍</span></span>
+  </div>
+
+  <!-- Phase 8: Sources / Notes panel -->
+  <aside id="sources">
+    <div class="src-head">
+      <h2 data-zh="資料來源與說明" data-en="Sources & Notes">資料來源與說明</h2>
+      <button id="closeSources" class="ghost">✕</button>
+    </div>
+    <ul id="sourceList"></ul>
+  </aside>
+
+  <!-- Phase 7: music. Drop an mp3 named music.mp3 in this folder, or leave it out. -->
+  <audio id="music" src="music.mp3" loop preload="none"></audio>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="scenes.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
