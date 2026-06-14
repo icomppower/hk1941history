@@ -27,9 +27,9 @@ const map = new maplibregl.Map({
     sources: {
       sat: {
         type: 'raster',
-        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-        tileSize: 256,
-        attribution: 'Tiles © Esri — Maxar, Earthstar Geographics, and the GIS User Community'
+        tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+        tileSize: 256, maxzoom: 14,
+        attribution: 'Sentinel-2 cloudless 2016 - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)'
       },
       dem: {
         type: 'raster-dem',
