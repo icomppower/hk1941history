@@ -144,9 +144,14 @@ function addPointMarkers() {
  * vanished. Holding every overlay renderable keeps its tiles loaded and
  * guarantees it draws; the camera and captions carry the per-scene focus. */
 function applyLayers() {
+  const show = new Set(SCENES[current].show || []);
   for (const id in FADE) {
     if (!map.getLayer(id)) continue;
-    for (const [prop, full] of FADE[id]) map.setPaintProperty(id, prop, full);
+    const base = id.replace(/-head$/, '');
+    const on = show.has(id) || show.has(base);
+    for (const [prop, full] of FADE[id]) {
+      map.setPaintProperty(id, prop, on ? full : 0);
+    }
   }
 }
 
